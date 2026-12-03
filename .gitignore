@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.env
+backend/data/chroma_db/
+backend/data/local_db/
+node_modules/
+frontend/dist/
+frontend/.vercel/
+.pytest_cache/
+*.log
+.DS_Store

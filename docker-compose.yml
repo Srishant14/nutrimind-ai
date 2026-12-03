@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      - IBM_WATSONX_API_KEY=${IBM_WATSONX_API_KEY}
+      - IBM_WATSONX_PROJECT_ID=${IBM_WATSONX_PROJECT_ID}
+      - IBM_WATSONX_URL=${IBM_WATSONX_URL}
+      - IBM_GRANITE_MODEL_ID=${IBM_GRANITE_MODEL_ID}
+      - CLOUDANT_URL=${CLOUDANT_URL}
+      - CLOUDANT_APIKEY=${CLOUDANT_APIKEY}
+      - USDA_API_KEY=${USDA_API_KEY}
+      - SECRET_KEY=${SECRET_KEY}
+      - FRONTEND_URL=http://localhost:5173
+    volumes:
+      - backend_data:/app/data
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  backend_data:
